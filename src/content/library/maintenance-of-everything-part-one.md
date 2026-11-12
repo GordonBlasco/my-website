@@ -7,11 +7,12 @@ pages: 308
 pubDate: "2026-09-21"
 topics: [maintenance, technology, infrastructure, book]
 cover: "./covers/maintenance-of-everything-part-one-cover.png"
+format: "physical"
 finishedDates:
   - "2026-09-21"
 ---
 
-Fun book with interesting digressions. However, the book is very short. Too short. Obviously there will be more installments as this is part one, but it does not make for a substative volume. basically each section is a essay that pulls from two sources. It makes for good reading but I think it leans a bit too high-level leaving it feeling like a series of short book reports. 
+Fun book with interesting digressions. However, the book is very short. Too short. Obviously there will be more installments as this is a part one, but it does not make for a substantive volume. basically each section is a essay that pulls from two sources. It makes for good reading but I think it leans a bit too high-level leaving it feeling like a series of short book reports. 
 
 I liked the sections on precision manufacturing, rust, and military sustainment. Also the digression on the repair and modification culture that sprung up around the model-T's was really inspiring. It's so sad what we have lost. However, I am now more inspired to take on my own repairs and going forward I'm going to make sure I prioritize repairability for big purchases.
 

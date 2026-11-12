@@ -1,0 +1,476 @@
+---
+/*
+ * PaletteSheet — a specimen sheet for the "Cream & Steel" palette as it stood
+ * on 2026-11-04, when the redesign shipped.
+ *
+ * Every color, font stack and size in here is HARD-CODED on purpose. This is a
+ * record of one release, not a live preview of tokens.css: if the site is
+ * repainted later, this sheet must keep showing the palette the post is about.
+ * So no var(--token) anywhere below, and no theme-dependent rules — both the
+ * light and the dark card render the same way whatever theme the reader has.
+ *
+ * Colors are set through per-chip classes rather than inline style attributes
+ * because the site's CSP is `style-src 'self'` with no 'unsafe-inline', which
+ * blocks style="" as well as inline <style>. Astro extracts the block below to
+ * a real stylesheet, so it is served fine.
+ */
+---
+
+<section class="palette-sheet" aria-labelledby="palette-sheet-title">
+  <header class="ps-head">
+    <p class="ps-kicker">Specimen sheet · Nov 2026</p>
+    <h2 class="ps-title" id="palette-sheet-title">Theme: Briefing Note</h2>
+
+  </header>
+
+  <!-- ── Light ────────────────────────────────────────────────────────── -->
+  <article class="ps-card ps-light">
+    <p class="ps-card-label">Light · cream stock</p>
+
+    <div class="ps-chips">
+      <div class="ps-chip">
+        <div class="ps-swatch sw-l-background"></div>
+        <p class="ps-name">Paper</p>
+        <p class="ps-token">--background</p>
+        <p class="ps-hex">#F5EFDD</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-l-surface"></div>
+        <p class="ps-name">Kraft tab</p>
+        <p class="ps-token">--surface</p>
+        <p class="ps-hex">#E3D2A4</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-l-text"></div>
+        <p class="ps-name">Ink</p>
+        <p class="ps-token">--text / --heading</p>
+        <p class="ps-hex">#1E2230</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-l-muted"></div>
+        <p class="ps-name">Muted ink</p>
+        <p class="ps-token">--muted</p>
+        <p class="ps-hex">#6A624B</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-l-accent"></div>
+        <p class="ps-name">Folder green</p>
+        <p class="ps-token">--accent / --link</p>
+        <p class="ps-hex">#2C5A43</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-l-border"></div>
+        <p class="ps-name">Hairline</p>
+        <p class="ps-token">--border</p>
+        <p class="ps-hex">#DDD0AE</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-l-mat"></div>
+        <p class="ps-name">Photo mat</p>
+        <p class="ps-token">--mat</p>
+        <p class="ps-hex">#FFFDF6</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-l-card"></div>
+        <p class="ps-name">Note card</p>
+        <p class="ps-token">--card / inline code</p>
+        <p class="ps-hex">#EDE3C6</p>
+      </div>
+    </div>
+
+    <div class="ps-spec">
+      <p class="ps-spec-label">Field note</p>
+      <p class="ps-spec-head">Headings set in Plex Serif</p>
+      <p class="ps-spec-body">
+        Body copy runs in IBM Plex Sans at 17px. Links read as ink rather than
+        chrome — <span class="ps-spec-link">a colored word with a soft
+        underline</span> — and small print steps down to the muted tone without
+        changing hue. Inline code sits on the note-card field:
+        <span class="ps-spec-inline">var(--card)</span>.
+      </p>
+      <p class="ps-spec-meta">November 04 2026 · 6 min read</p>
+      <div class="ps-spec-code"><span>--accent</span>: #2c5a43;</div>
+    </div>
+  </article>
+
+  <!-- ── Dark ─────────────────────────────────────────────────────────── -->
+  <article class="ps-card ps-dark">
+    <p class="ps-card-label">Dark · olive steel</p>
+
+    <div class="ps-chips">
+      <div class="ps-chip">
+        <div class="ps-swatch sw-d-background"></div>
+        <p class="ps-name">Cabinet</p>
+        <p class="ps-token">--background</p>
+        <p class="ps-hex">#2A2E25</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-d-surface"></div>
+        <p class="ps-name">Drawer face</p>
+        <p class="ps-token">--surface / --mat</p>
+        <p class="ps-hex">#363B30</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-d-text"></div>
+        <p class="ps-name">Ink</p>
+        <p class="ps-token">--text</p>
+        <p class="ps-hex">#E8E1CB</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-d-heading"></div>
+        <p class="ps-name">Heading ink</p>
+        <p class="ps-token">--heading</p>
+        <p class="ps-hex">#F5EFDD</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-d-muted"></div>
+        <p class="ps-name">Muted ink</p>
+        <p class="ps-token">--muted</p>
+        <p class="ps-hex">#A8A58E</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-d-accent"></div>
+        <p class="ps-name">Brass</p>
+        <p class="ps-token">--accent</p>
+        <p class="ps-hex">#C9A86A</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-d-link"></div>
+        <p class="ps-name">Sage link</p>
+        <p class="ps-token">--link</p>
+        <p class="ps-hex">#A3CBAE</p>
+      </div>
+      <div class="ps-chip">
+        <div class="ps-swatch sw-d-border"></div>
+        <p class="ps-name">Hairline</p>
+        <p class="ps-token">--border</p>
+        <p class="ps-hex">#3E4437</p>
+      </div>
+    </div>
+
+    <div class="ps-spec">
+      <p class="ps-spec-label">Field note</p>
+      <p class="ps-spec-head">Headings set in Plex Serif</p>
+      <p class="ps-spec-body">
+        Body copy runs in IBM Plex Sans at 17px. Links read as ink rather than
+        chrome — <span class="ps-spec-link">a colored word with a soft
+        underline</span> — and small print steps down to the muted tone without
+        changing hue. Inline code sits on the note-card field:
+        <span class="ps-spec-inline">var(--card)</span>.
+      </p>
+      <p class="ps-spec-meta">November 04 2026 · 6 min read</p>
+      <div class="ps-spec-code"><span>--accent</span>: #c9a86a;</div>
+    </div>
+  </article>
+
+  <!-- ── Type and metrics ─────────────────────────────────────────────── -->
+  <footer class="ps-meta">
+    <p class="ps-meta-label">Type &amp; metrics</p>
+    <dl class="ps-meta-list">
+      <div class="ps-meta-row">
+        <dt>Headings</dt>
+        <dd><span class="ps-mono">IBM Plex Serif</span> 400 / 600</dd>
+      </div>
+      <div class="ps-meta-row">
+        <dt>Body</dt>
+        <dd><span class="ps-mono">IBM Plex Sans</span> variable 100–700</dd>
+      </div>
+      <div class="ps-meta-row">
+        <dt>Dates, labels, code</dt>
+        <dd><span class="ps-mono">IBM Plex Mono</span> 400 / 500</dd>
+      </div>
+      <div class="ps-meta-row">
+        <dt>Scale</dt>
+        <dd>
+          <span class="ps-mono">17px</span> body ·
+          <span class="ps-mono">1.4rem</span> h2 ·
+          <span class="ps-mono">0.8rem</span> meta ·
+          <span class="ps-mono">0.7rem</span> label
+        </dd>
+      </div>
+      <div class="ps-meta-row">
+        <dt>Measure</dt>
+        <dd><span class="ps-mono">680px</span> reading column</dd>
+      </div>
+    </dl>
+  </footer>
+</section>
+
+<style>
+  /* ── Sheet shell ────────────────────────────────────────────────────── */
+  /*
+   * The shell borrows the page's tokens so the sheet still sits in the
+   * article; everything *inside* the two cards is frozen hex.
+   */
+  .palette-sheet {
+    margin: 2.5rem 0;
+    border-top: 2px solid var(--accent);
+  }
+
+  .ps-head {
+    padding: 0.875rem 0 1.125rem;
+  }
+  .ps-kicker,
+  .ps-card-label,
+  .ps-spec-label,
+  .ps-meta-label {
+    margin: 0;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ps-kicker {
+    color: var(--accent);
+  }
+  .ps-title {
+    margin: 0.375rem 0 0.25rem;
+    font-family: "IBM Plex Serif", Georgia, serif;
+    font-size: 1.4rem;
+    color: var(--heading);
+  }
+  .ps-sub {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ── Cards ──────────────────────────────────────────────────────────── */
+  .ps-card {
+    padding: 1.125rem 1.125rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .ps-light {
+    background: #f5efdd;
+    border: 1px solid #ddd0ae;
+  }
+  .ps-dark {
+    background: #2a2e25;
+    border: 1px solid #3e4437;
+  }
+  .ps-light .ps-card-label {
+    color: #2c5a43;
+  }
+  .ps-dark .ps-card-label {
+    color: #c9a86a;
+  }
+
+  /* ── Chip grid ──────────────────────────────────────────────────────── */
+  .ps-chips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.875rem 0.75rem;
+    margin: 0.875rem 0 1.25rem;
+  }
+  @media (max-width: 560px) {
+    .ps-chips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .ps-swatch {
+    height: 54px;
+    margin-bottom: 0.375rem;
+  }
+  .ps-light .ps-swatch {
+    border: 1px solid #ddd0ae;
+  }
+  .ps-dark .ps-swatch {
+    border: 1px solid #3e4437;
+  }
+
+  .ps-name,
+  .ps-token,
+  .ps-hex {
+    margin: 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .ps-name {
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .ps-token,
+  .ps-hex {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.66rem;
+  }
+  .ps-light .ps-name {
+    color: #1e2230;
+  }
+  .ps-light .ps-token {
+    color: #6a624b;
+  }
+  .ps-light .ps-hex {
+    color: #2c5a43;
+  }
+  .ps-dark .ps-name {
+    color: #f5efdd;
+  }
+  .ps-dark .ps-token {
+    color: #a8a58e;
+  }
+  .ps-dark .ps-hex {
+    color: #c9a86a;
+  }
+
+  /* Light swatch fills — frozen 2026-11-04. */
+  .sw-l-background { background: #f5efdd; }
+  .sw-l-surface    { background: #e3d2a4; }
+  .sw-l-text       { background: #1e2230; }
+  .sw-l-muted      { background: #6a624b; }
+  .sw-l-accent     { background: #2c5a43; }
+  .sw-l-border     { background: #ddd0ae; }
+  .sw-l-mat        { background: #fffdf6; }
+  .sw-l-card       { background: #ede3c6; }
+
+  /* Dark swatch fills — frozen 2026-11-04. */
+  .sw-d-background { background: #2a2e25; }
+  .sw-d-surface    { background: #363b30; }
+  .sw-d-text       { background: #e8e1cb; }
+  .sw-d-heading    { background: #f5efdd; }
+  .sw-d-muted      { background: #a8a58e; }
+  .sw-d-accent     { background: #c9a86a; }
+  .sw-d-link       { background: #a3cbae; }
+  .sw-d-border     { background: #3e4437; }
+
+  /* ── Text specimen ─────────────────────────────────────────────────── */
+  .ps-spec {
+    padding: 0.875rem 1rem 1rem;
+  }
+  .ps-light .ps-spec {
+    background: #ede3c6;
+    border-top: 2px solid #2c5a43;
+  }
+  .ps-dark .ps-spec {
+    background: #343930;
+    border-top: 2px solid #c9a86a;
+  }
+  .ps-light .ps-spec-label {
+    color: #2c5a43;
+  }
+  .ps-dark .ps-spec-label {
+    color: #c9a86a;
+  }
+
+  .ps-spec-head {
+    margin: 0.375rem 0 0.5rem;
+    font-family: "IBM Plex Serif", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .ps-spec-body {
+    margin: 0;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .ps-spec-meta {
+    margin: 0.625rem 0 0;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.8rem;
+  }
+  .ps-spec-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .ps-spec-inline,
+  .ps-spec-code {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+  .ps-spec-inline {
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+  }
+  .ps-spec-code {
+    margin-top: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.8rem;
+    overflow-x: auto;
+  }
+
+  .ps-light .ps-spec-head { color: #1e2230; }
+  .ps-light .ps-spec-body { color: #1e2230; }
+  .ps-light .ps-spec-meta { color: #6a624b; }
+  .ps-light .ps-spec-link {
+    color: #2c5a43;
+    text-decoration-color: rgb(44 90 67 / 40%);
+  }
+  .ps-light .ps-spec-inline {
+    background: #ede3c6;
+    color: #1e2230;
+    box-shadow: inset 0 0 0 1px #ddd0ae;
+  }
+  .ps-light .ps-spec-code {
+    background: #2a2e25;
+    color: #e8e1cb;
+  }
+  .ps-light .ps-spec-code span { color: #c9a86a; }
+
+  .ps-dark .ps-spec-head { color: #f5efdd; }
+  .ps-dark .ps-spec-body { color: #e8e1cb; }
+  .ps-dark .ps-spec-meta { color: #a8a58e; }
+  .ps-dark .ps-spec-link {
+    color: #a3cbae;
+    text-decoration-color: rgb(163 203 174 / 45%);
+  }
+  .ps-dark .ps-spec-inline {
+    background: #343930;
+    color: #e8e1cb;
+    box-shadow: inset 0 0 0 1px #3e4437;
+  }
+  .ps-dark .ps-spec-code {
+    background: #1f221b;
+    color: #e8e1cb;
+  }
+  .ps-dark .ps-spec-code span { color: #c9a86a; }
+
+  /* ── Type and metrics ──────────────────────────────────────────────── */
+  .ps-meta {
+    padding: 0.875rem 0 0;
+    border-top: 1px solid var(--border);
+  }
+  .ps-meta-label {
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .ps-meta-list {
+    margin: 0;
+  }
+  .ps-meta-row {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0 0.875rem;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ps-meta-row:last-child {
+    border-bottom: 0;
+  }
+  @media (max-width: 480px) {
+    .ps-meta-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.125rem;
+    }
+  }
+  .ps-meta-row dt {
+    margin: 0;
+    color: var(--muted);
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.8rem;
+  }
+  .ps-meta-row dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+  .ps-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.85em;
+  }
+</style>

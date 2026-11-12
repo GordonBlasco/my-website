@@ -1,0 +1,27 @@
+---
+title: "Website Redesign: 2026"
+type: "blog"
+pubDate: "November 28 2026"
+topics: [self-hosting]
+draft: true
+---
+
+import PaletteSheet from '../../../components/mdx/PaletteSheet.astro';
+import MattedRow from '../../../components/mdx/MattedRow.astro';
+import card from './card.jpg';
+import photos from './photos.jpg';
+import report from './report.jpg';
+
+The inspiration for this design comes from classic office stationary and uses the Everforest theme as a starting point. 
+Think legal pads, manilla folders, typewriters, memos, and rubber stamps.
+
+<MattedRow
+  photos={[
+    { src: card, alt: "A green 'Employee's Personnel Record' folder, printed with ruled tables for address, education and employment history." },
+    { src: photos, alt: "Cover of the US Forest Service report 'Forest Habitat Types of Northern Idaho', green duotone photographs of conifer stands over cream stock." },
+    { src: report, alt: "Cover of US Fish and Wildlife Special Scientific Report No. 422 on plankton grid studies off Baja California, with a line-drawn fish and a red library date stamp." },
+  ]}
+  caption="Reference: a personnel-record folder, and two government report covers."
+/>
+
+<PaletteSheet />

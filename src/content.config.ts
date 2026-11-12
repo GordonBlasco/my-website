@@ -36,6 +36,8 @@ const library = defineCollection({
       // Filled in from Open Library by scripts/fetch-page-counts.mjs, and
       // optional because the catalogue has no confident match for every book.
       pages: z.number().int().positive().optional(),
+      // How the book was read. Optional so older entries keep validating.
+      format: z.enum(["physical", "ebook", "audiobook"]).optional(),
       authors: z.array(z.string()).min(1),
       updatedDate: z.coerce.date().optional(),
       topics: z.array(z.string()).optional(),

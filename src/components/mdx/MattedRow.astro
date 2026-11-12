@@ -1,0 +1,141 @@
+---
+/*
+ * MattedRow — several prints mounted side by side on a single mat.
+ *
+ * The row is one mat, not one mat per photo: the prints share a board, the way
+ * reference scans would be laid out together on a desk.
+ *
+ * Equal heights, mixed aspect ratios: the mat sets one row height and each
+ * image takes `height: 100%; width: auto`, so every print comes out the same
+ * height at its own ratio, with no cropping. The height is a clamp(), so the
+ * row scales down with the viewport and still fits three prints across.
+ *
+ * No `style=""` anywhere below (and so no `define:vars`, which compiles to
+ * one): the site's CSP is `style-src 'self'` with no 'unsafe-inline', which
+ * blocks inline style attributes. Per-image numbers that vary — the `sizes`
+ * hint and the rendered widths — ride on real HTML attributes instead.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+export interface Photo {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+
+export interface Props {
+  photos: Photo[];
+  caption?: string;
+}
+
+const { photos, caption = "" } = Astro.props;
+
+/*
+ * The two numbers the CSS row height is built from; they must stay in step
+ * with the clamp() in the <style> block below.
+ *
+ * ROW_MAX_HEIGHT is the ceiling, sized so three prints of roughly book
+ * proportions fill the 680px prose column: 680 less the mat's 14px padding
+ * either side and two 12px gaps leaves 628px of track, and the ratios of the
+ * covers in this post sum to about 2.49 -> 628 / 2.49 ~= 252.
+ *
+ * ROW_VW is the fluid term below that. The row has to fit the page less its
+ * 1.25rem gutters, so the ceiling cannot simply scale: at 390px that allows a
+ * height of about (390 - 40 - 28 - 24) / 2.49 ~= 120px, and 30vw = 117px
+ * clears it. A row whose ratios sum to much more than three book covers will
+ * want a smaller number here; until then the mat scrolls rather than pushing
+ * the page wide (see overflow-x below).
+ */
+const ROW_MAX_HEIGHT = 252;
+const ROW_VW = 30;
+
+const cells = photos.map((photo) => {
+  const ratio = photo.src.width / photo.src.height;
+  // Widest this print is ever displayed at, from its own aspect ratio.
+  const displayWidth = Math.round(ROW_MAX_HEIGHT * ratio);
+  // Below the prose column the row height tracks ROW_VW, so each print's
+  // width tracks the viewport at that height times its own ratio.
+  const vw = Math.round(ROW_VW * ratio);
+  return {
+    ...photo,
+    displayWidth,
+    sizes: `(max-width: 720px) ${vw}vw, ${displayWidth}px`,
+  };
+});
+---
+
+<figure class="matted-row">
+  <div class="mat">
+    {
+      cells.map((cell) => (
+        <div class="cell">
+          <Image
+            src={cell.src}
+            alt={cell.alt}
+            widths={[cell.displayWidth, cell.displayWidth * 2]}
+            sizes={cell.sizes}
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
+          {cell.caption && <span class="cell-caption">{cell.caption}</span>}
+        </div>
+      ))
+    }
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .matted-row {
+    display: flex;
+    flex-direction: column;
+    margin: 1.5rem 0;
+    gap: 0.5rem;
+  }
+
+  .mat {
+    /* Matches ROW_MAX_HEIGHT / ROW_VW above — change both together. */
+    --row-height: clamp(100px, 30vw, 252px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    /*
+     * Safety valve only. With the clamp above the row fits every width this
+     * post is read at; a future row of more (or wider) prints scrolls here
+     * instead of forcing the whole page sideways.
+     */
+    overflow-x: auto;
+    border-radius: 2px;
+    background: var(--mat);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .cell {
+    min-width: 0;
+  }
+
+  /* One height for every print; width follows from each one's own ratio. */
+  .cell :global(img) {
+    display: block;
+    height: var(--row-height);
+    width: auto;
+    max-width: 100%;
+  }
+
+  .cell-caption,
+  figcaption {
+    display: block;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-meta);
+    text-align: center;
+  }
+
+  .cell-caption {
+    margin-top: 0.4rem;
+  }
+</style>

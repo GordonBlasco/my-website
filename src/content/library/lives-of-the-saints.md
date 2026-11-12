@@ -7,6 +7,7 @@ pages: 143
 pubDate: "2026-08-23"
 topics: [book]
 cover: "./covers/lives-of-the-saints-cover.jpg"
+format: "ebook"
 finishedDates:
     - "2026-08-23"
 ---

@@ -15,6 +15,12 @@ const publicationDate = "publicationDate" in Astro.props ? Astro.props.publicati
 const category = "category" in Astro.props ? Astro.props.category : undefined;
 const pages = "pages" in Astro.props ? Astro.props.pages : undefined;
 const authors = "authors" in Astro.props ? Astro.props.authors : undefined;
+const format = "format" in Astro.props ? Astro.props.format : undefined;
+const formatLabels: Record<string, string> = {
+  physical: "Physical",
+  ebook: "eBook",
+  audiobook: "Audiobook",
+};
 const finishedDates = "finishedDates" in Astro.props ? Astro.props.finishedDates : undefined;
 const lastRead = finishedDates && finishedDates.length > 0
   ? new Date(Math.max(...finishedDates.map((date) => date.valueOf())))
@@ -59,6 +65,12 @@ const lastRead = finishedDates && finishedDates.length > 0
                 <>
                   <dt>Pages</dt>
                   <dd>{pages}</dd>
+                </>
+              )}
+              {format && (
+                <>
+                  <dt>Format</dt>
+                  <dd>{formatLabels[format] ?? format}</dd>
                 </>
               )}
               {lastRead && (
