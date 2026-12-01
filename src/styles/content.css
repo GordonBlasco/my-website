@@ -26,6 +26,11 @@
 .hero-image { width: 100%; }
 .hero-image img { margin: 0 auto; }
 
+.centered-photo {
+  display: flex;
+  justify-content: center;
+}
+
 /*
  * Notes and callouts: a flat card with a 2px ink rule along the top and a
  * typed label. No icons, no outlined box.
